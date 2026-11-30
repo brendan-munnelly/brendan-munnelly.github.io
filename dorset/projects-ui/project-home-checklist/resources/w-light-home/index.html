@@ -1,154 +1,514 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>index.html</title>
-    <meta name="description" content="I create digital experiences to promote products, services, and events.">
 
-	<!-- Preload large image -->
+    <title>My page title</title>
+    <meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
 
-	<!-- Stylesheets -->
-    <link rel="stylesheet" href="https://lunevedy.com/assets/2.0/css/lunevedy.min.css" />
-    <link rel="stylesheet" href="assets/css/custom.css" />
+    <!-- Preload large background image file below. -->
 
-	<!-- Google Fonts -->
 
-    <!-- Font Awesome 6 icons. Delete if not using. -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Link to Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Paste all CSS styles here -->
+    <style type="text/tailwindcss">
+/* ===== Hero (split) ===== */
+
+@layer components {
+
+    .hero {
+        @apply flex w-full items-center justify-center px-6 py-16 md:px-12 md:py-20;
+    }
+
+    /* Two columns from lg (1024px): text and image side by side,
+       vertically centred. Below lg they stack, text first. */
+    .hero-split-grid {
+        @apply mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16;
+    }
+
+    .hero-content {
+        @apply w-full min-w-0;
+    }
+
+    /* Image: fills its column at its natural 4:3 shape */
+    .hero-split-image {
+        @apply block h-auto w-full;
+    }
+
+    .hero-min-height {
+        @apply min-h-[480px] md:min-h-[85vh];
+    }
+
+    .hero h1 {
+        @apply font-sans text-4xl font-normal leading-[1.1] tracking-tight md:text-5xl xl:text-6xl;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .hero h2 {
+        @apply mt-6 font-sans text-lg font-normal leading-snug md:text-xl;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    /* Badge: a short label pinned near the top of the hero, while
+       the headings and buttons stay centred. Its shape and colours
+       are classes in the HTML. */
+    .hero-badge {
+        @apply absolute top-0 left-0 inline-block px-3 py-1.5 text-sm font-normal;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    /* With a badge, the text area fills the hero's height (the badge
+       sits at its top) and keeps room above and below the headings. */
+    .hero-content:has(> .hero-badge) {
+        @apply relative flex flex-col justify-center self-stretch py-16;
+    }
+
+    /* The split hero's text column fills the hero's height, so the
+       badge can sit at the top of the hero. */
+    .hero-split-grid:has(.hero-badge) {
+        @apply self-stretch;
+    }
+
+    /* Buttons: links styled as buttons */
+    .hero-buttons {
+        @apply mt-10 flex flex-wrap gap-4 md:gap-x-6;
+    }
+
+    .hero-button {
+        @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+    }
+
+    .hero-button-secondary {
+        @apply bg-transparent;
+    }
+
+}
+
+   /* ===== Three-column section ===== */
+
+@layer components {
+
+    .three-col {
+        @apply w-full px-6 py-16 md:px-12 md:py-24;
+    }
+
+    /* Intro: centred above the columns. Width is measured in
+       characters (60ch is about 600px at this 18px text size). */
+    .three-col-intro {
+        @apply mx-auto mb-12 max-w-[60ch] text-center text-lg md:mb-16;
+    }
+
+    .three-col-intro h2 {
+        @apply text-4xl md:text-5xl font-normal leading-tight tracking-tight;
+    }
+
+    .three-col-intro p {
+        @apply mt-3 text-xl leading-relaxed;
+    }
+
+    /* "Intro alignment: Left": add three-col-intro-left to the section.
+       The intro lines up with the left edge of the cards, and its
+       text stays a readable width. */
+    .three-col-intro-left .three-col-intro {
+        @apply max-w-[460px] text-left lg:max-w-[1356px];
+    }
+
+    .three-col-intro-left .three-col-intro > * {
+        @apply max-w-[60ch];
+    }
+
+    /* Three columns from lg (1024px). Below that, one centred
+       column no wider than the images (460px), so they never stretch. */
+    .three-col-grid {
+        @apply mx-auto grid w-full max-w-[460px] grid-cols-1 gap-12 lg:max-w-[1356px] lg:grid-cols-3 lg:gap-x-16 lg:gap-y-16;
+    }
+
+    .three-col-card {
+        @apply flex flex-col;
+    }
+
+    .three-col-card img {
+        @apply block h-auto w-full;
+    }
+
+    .three-col-card h3 {
+        @apply mt-5 text-xl md:text-2xl font-normal leading-snug;
+    }
+
+    .three-col-card p {
+        @apply mt-2 text-lg leading-normal;
+    }
+
+    /* Column background: coloured cards with padding and rounded corners;
+       the image runs edge to edge across the top. */
+    .three-col-card-bg .three-col-card {
+        @apply overflow-hidden rounded-xl;
+    }
+
+    .three-col-card-bg .three-col-card-body {
+        @apply px-6 pb-6;
+    }
+
+    /* Card icons: shown instead of the image. Size and colour are
+       classes in the HTML. */
+    .three-col-icon {
+        @apply block shrink-0;
+    }
+
+    .three-col-card-bg .three-col-icon {
+        @apply mx-6 mt-6;
+    }
+
+    /* Card borders: add three-col-bordered to the section. The card gets
+       padding, so the image sits inside the border. Thickness, corners,
+       shadow and colours are classes on each card in the HTML. */
+    .three-col-bordered .three-col-card {
+        @apply p-4;
+    }
+
+    .three-col-bordered .three-col-card-body {
+        @apply px-0 pb-0;
+    }
+
+    .three-col-bordered .three-col-icon {
+        @apply m-0;
+    }
+
+    /* Rounded cards: slightly smaller rounded corners on the image */
+    .three-col-bordered .three-col-card.rounded-xl img,
+    .three-col-bordered .three-col-card.rounded-xl .three-col-image {
+        @apply rounded-lg;
+    }
+
+    /* The image sits in a frame, so it can zoom within it on hover. */
+    .three-col-image {
+        @apply block overflow-hidden;
+    }
+
+    .three-col-image img,
+    .three-col-icon {
+        transition: transform 300ms ease-out, filter 300ms ease-out;
+    }
+
+    /* Whole card is a link: the button's clickable area stretches
+       over the card. Hovering anywhere on it (or tabbing to the
+       button) zooms and darkens the image, or enlarges the icon. */
+    .three-col-card:has(.three-col-button) {
+        @apply relative;
+    }
+
+    .three-col-button::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    .three-col-card:has(.three-col-button:hover) .three-col-image img,
+    .three-col-card:has(.three-col-button:focus-visible) .three-col-image img {
+        transform: scale(1.05);
+        filter: brightness(0.85);
+    }
+
+    .three-col-card:has(.three-col-button:hover) .three-col-icon,
+    .three-col-card:has(.three-col-button:focus-visible) .three-col-icon {
+        transform: scale(1.1);
+    }
+
+    /* Bordered cards also lift slightly. Cards without a shadow
+       get a soft one while lifted. */
+    .three-col-bordered .three-col-card {
+        transition: translate 300ms ease-out, box-shadow 300ms ease-out;
+    }
+
+    .three-col-bordered .three-col-card:has(.three-col-button:hover),
+    .three-col-bordered .three-col-card:has(.three-col-button:focus-visible) {
+        translate: 0 -4px;
+    }
+
+    .three-col-bordered .three-col-card:not([class*="shadow"]):has(.three-col-button:hover),
+    .three-col-bordered .three-col-card:not([class*="shadow"]):has(.three-col-button:focus-visible) {
+        box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.2);
+    }
+
+    /* Reduced motion: keep the darkening and shadow, drop the
+       zoom and lift */
+    @media (prefers-reduced-motion: reduce) {
+        .three-col-card .three-col-image img,
+        .three-col-card .three-col-icon {
+            transform: none !important;
+        }
+
+        .three-col-bordered .three-col-card {
+            translate: none !important;
+        }
+    }
+
+    /* Card buttons: the last item in each card. The card body stretches,
+       so buttons line up along the bottom of each row of cards. */
+    .three-col-card-body {
+        @apply flex flex-1 flex-col;
+    }
+
+    .three-col-buttons {
+        @apply mt-auto flex flex-wrap gap-4 pt-6;
+    }
+
+    /* A link styled as a button; its shape and colours are classes in the HTML. */
+    .three-col-button {
+        @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+    }
+
+    /* Optional icon after the button text */
+    .three-col-button-icon {
+        @apply size-5 shrink-0 transition-transform duration-200;
+    }
+
+    /* Arrows nudge in their direction on hover */
+    .three-col-button:hover .three-col-icon-nudge-right {
+        @apply motion-safe:translate-x-0.75;
+    }
+
+    .three-col-button:hover .three-col-icon-nudge-up-right {
+        @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+    }
+
+    /* Edited text stays plain and wraps safely */
+    .three-col-intro h2,
+    .three-col-intro p,
+    .three-col-card h3,
+    .three-col-card p {
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+
+    /* Badge: a short label above the H2. Its shape, weight and
+       colours are classes in the HTML. */
+    .three-col-badge {
+        @apply mb-5 inline-block px-3 py-1.5 text-sm font-normal;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .three-col .three-col-badge + * {
+        @apply mt-0;
+    }
+
+}
+
+
+/* ===== One-column section ===== */
+
+@layer components {
+
+    .one-col {
+        @apply w-full px-6 py-16 md:px-12 md:py-24;
+    }
+
+    /* Single column, at most 112ch wide (about 1270px, measured
+       at 18px text) from the md breakpoint. */
+    .one-col-content {
+        @apply mx-auto w-full text-lg md:max-w-[112ch];
+    }
+
+    .one-col-centre {
+        @apply text-center;
+    }
+
+    .one-col h2 {
+        @apply text-4xl md:text-5xl font-normal leading-tight tracking-tight;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .one-col p {
+        @apply mt-5 text-xl leading-relaxed md:text-2xl;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .one-col h2 + p {
+        @apply mt-3;
+    }
+
+    /* Image: fills the column and scales down */
+    .one-col-image {
+        @apply mt-6 block h-auto w-full;
+    }
+
+    .one-col-image + p {
+        @apply mt-6;
+    }
+
+    /* Whatever comes first starts at the top */
+    .one-col-content > :first-child {
+        @apply mt-0;
+    }
+
+    /* Link: underlined in both states; its colours are classes in the HTML.
+       Thickness and offset are in em, so they scale with the text. */
+    .one-col-link {
+        @apply underline decoration-[length:0.11em] underline-offset-[0.3em] transition-colors;
+    }
+
+    .one-col-link:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+
+
+    /* Badge: a short label above the H2. Its shape, weight and
+       colours are classes in the HTML. */
+    .one-col-badge {
+        @apply mb-5 inline-block px-3 py-1.5 text-sm font-normal;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .one-col .one-col-badge + * {
+        @apply mt-0;
+    }
+
+    /* Buttons: links styled as buttons, after the text. Their style,
+       shape and colours are classes in the HTML. */
+    .one-col-buttons {
+        @apply mt-8 flex flex-wrap gap-4 md:gap-x-6;
+    }
+
+    .one-col-centre .one-col-buttons {
+        @apply justify-center;
+    }
+
+    .one-col-button {
+        @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+    }
+
+    /* Optional icon after the button text */
+    .one-col-button-icon {
+        @apply size-5 shrink-0 transition-transform duration-200;
+    }
+
+    /* Arrows nudge in their direction on hover */
+    .one-col-button:hover .one-col-icon-nudge-right {
+        @apply motion-safe:translate-x-0.75;
+    }
+
+    .one-col-button:hover .one-col-icon-nudge-up-right {
+        @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+    }
+
+}
+
+
+
+    </style>
+    <!-- End of CSS styles -->
+
+    
+    <!-- Paste Google Fonts below -->
+    
 
 </head>
 
-
 <body>
 
-    <!-- menu and 'hero block' header -->
-    <nav class="theme-light"><div class="container-menu">
-        <a href="#" class="brand">
-            <img src="https://lunevedy.com/ui/assets/img/website-logo-sample.png" alt="Sample website logo">
-        </a>
+    <!-- Paste hero block with <header> tag below-->
     
-        <div class="container-menu-links">
-    
-            <div class="nav-toggle" id="nav-toggle-btn">
-                <div class="bar-1"></div>
-                <div class="bar-2"></div>
-                <div class="bar-3"></div>
-            </div>
-    
-            <ul class="links-wrapper">
-                <li><a href="#">Home</a></li>
-                <li><a href="portfolio/index.html">Portfolio</a></li>
-                <li><a href="store/index.html">Store</a></li>
-                <li><a class="btn btn-solid btn-soft" id="btn-cta" href="contact/index.html"><span>Contact</span> <i class="fa-regular fa-envelope"></i></a></li>
-            </ul>
-        </div></div></nav>
-    
-           <!-- header starts here -->
-    
-        <header class="theme-light cols-2-half text-center-mobile">
-    
-            <div class="col-2 col-text">
-                <div class="badge">WELCOME</div>
-                <h1>Mary Smith</h1>
-                <h2>I am an innovative front-end developer who loves to build human-friendly interfaces.</h2>
-    
-                <div class="container-btn">
-                    <a href="portfolio/index.html" class="btn btn-solid btn-soft"><span>View my work</span><i class="fa-regular fa-folder-open"></i></a><a href="contact/index.html" class="btn btn-outline btn-soft"><span>Get in touch</span><i class="fa-regular fa-envelope"></i></a>
-                </div>
-    
-            </div>
-    
-            <div class="col-2 col-visual">
-                <figure>
-                    <img src="https://lunevedy.com/ui/assets/img/1024x618-shopping-bag.jpg" alt="Placeholder image">
-                </figure>
-            </div>
-    
-        </header>
-    
-    
-        <!-- header ends here -->
-    
-    <!-- main content with sections -->
     <main>
+    <!-- Paste all sections below-->
+<!-- Hero (split) -->
+<header class="hero hero-min-height bg-slate-50">
+    <div class="hero-split-grid">
 
-	<!-- section starts here -->
+        <div class="hero-content">
+            <p class="hero-badge rounded-md font-bold bg-black text-white">FRONTEND DEVELOPER</p>
+            <h1 class="font-bold text-slate-900 tracking-[-0.050em]">Mary Smith</h1>
+            <h2 class="text-slate-700 tracking-[-0.025em]">I am an innovative front-end developer who loves to build human-friendly interfaces.</h2>
+            <div class="hero-buttons">
+                <a href="contact/index.html" class="hero-button rounded-lg bg-slate-900 text-white hover:bg-slate-800">Get in touch</a>
+                <a href="portfolio/index.html" class="hero-button hero-button-secondary rounded-lg border-slate-900 text-slate-900 hover:border-slate-800 hover:text-slate-800">View my work</a>
+            </div>
+        </div>
 
-    <section class="theme-light section-selector-1 w-1356px">
+        <div class="hero-split-media">
+            <img class="hero-split-image" src="https://lunevedy.com/v2/assets/img/1200x900.jpg" alt="placeholder image" fetchpriority="high">
+        </div>
 
-		<div class="col-1 text-center w-820px">
-			<h2>Recent projects</h2>
-			<h3>Below you can see some examples of my recent work. Check out my complete portfolio of <a href="portfolio/index.html">web design</a> projects. Have a project you would like to discuss? <a href="contact/index.html">Let's make something great together!</a> </h3>
-		</div>
-
-		<!-- Begin three-column flexbox grid -->
-		<div class="flex-cols-3 cols-gap-4">
-
-			<div class="col-3">
-				<figure class="photos-zoom photos-brightness" style="overflow: hidden;">
-					<a href="portfolio/fashion/index.html"><img src="assets/img/project-fashion.jpg" alt="Fashion retailer project"></a>
-				</figure>
-				<h3>Snazzy Fashion</h3>
-				<p>A web page for a fashion retailer with a background video that plays in a continuous loop.</p>
-				<a href="portfolio/fashion/index.html" class="btn btn-solid btn-soft"><span>View project</span><i class="fas fa-arrow-right"></i></a>
-			</div>
+    </div>
+</header>
 
 
-			<div class="col-3">
-				<figure class="photos-zoom photos-brightness" style="overflow: hidden;">
-					<a href="portfolio/smoothies/index.html"><img src="assets/img/project-smoothie.jpg" alt="Placeholder image"></a>
-				</figure>
-				<h3>Smooth Smoothies</h3>
-				<p>A multi-column, flexbox-based page layout and hero image with a tinted overlay.</p>
-				<a href="portfolio/smoothies/index.html" class="btn btn-solid btn-soft"><span>View project</span><i class="fas fa-arrow-right"></i></a>
-			</div>
+<!-- One-column section -->
+<section class="one-col one-col-centre bg-white">
+    <div class="one-col-content">
+        <p class="text-black text-2xl md:text-3xl">
+            Below you can see some examples of my recent work. Check out my complete portfolio of <a href="portfolio/index.html" class="one-col-link text-blue-700 hover:text-blue-900">web design</a> projects. Have a project you would like to discuss? <a href="contact/index.html"  class="one-col-link text-blue-700 hover:text-blue-900">Let's make something great together!</a></p>
+    </div>
+</section>
 
-            <div class="col-3">
-				<figure class="photos-zoom photos-brightness" style="overflow: hidden;">
-					<a href="portfolio/crypto-wallet/index.html"><img src="assets/img/project-crypto-wallet.jpg" alt="Placeholder image"></a>
-				</figure>
-				<h3>Crypto Wallet</h3>
-				<p> A dark-themed responsive single-page website for a fictitious crypto wallet.</p>
-				<a href="portfolio/crypto-wallet/index.html" class="btn btn-solid btn-soft"><span>View project</span><i class="fas fa-arrow-right"></i></a>
-			</div>
+<!-- Three-column section -->
+<section class="three-col bg-white">
 
-		</div>
-		<!-- End three-column flexbox grid -->
+   
+    <div class="three-col-grid">
 
-	</section>
+        <article class="three-col-card">
+            <div class="three-col-image"><img src="assets/img/project-fashion.jpg" alt="Fashion retailer project" loading="lazy" decoding="async"></div>
+            <div class="three-col-card-body">
+                <h3 class="text-black font-bold">Snazzy Fashion</h3>
+                <p class="text-black">A web page for a fashion retailer with a background video that plays in a continuous loop.</p>
+                <div class="three-col-buttons">
+                    <a href="portfolio/fashion/index.html" class="three-col-button rounded-lg bg-slate-900 text-white hover:bg-slate-800">
+                        Learn more
+                        <svg class="three-col-button-icon three-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </article>
 
-	<!-- section ends here -->
+        <article class="three-col-card">
+            <div class="three-col-image"><img src="assets/img/project-smoothie.jpg" alt="placeholder image" loading="lazy" decoding="async"></div>
+            <div class="three-col-card-body">
+                <h3 class="text-black font-bold">Smooth Smoothies</h3>
+                <p class="text-black">A multi-column page layout and hero image with a tinted overlay.</p>
+                <div class="three-col-buttons">
+                    <a href="portfolio/smoothies/index.html" class="three-col-button rounded-lg bg-slate-900 text-white hover:bg-slate-800">
+                        Learn more
+                        <svg class="three-col-button-icon three-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </article>
+
+        <article class="three-col-card">
+            <div class="three-col-image"><img src="assets/img/project-crypto-wallet.jpg" alt="placeholder image" loading="lazy" decoding="async"></div>
+            <div class="three-col-card-body">
+                <h3 class="text-black font-bold">Crypto Wallet</h3>
+                <p class="text-black">A dark-themed responsive single-page website for a fictitious crypto wallet.</p>
+                <div class="three-col-buttons">
+                    <a href="portfolio/crypto-wallet/index.html" class="three-col-button rounded-lg bg-slate-900 text-white hover:bg-slate-800">
+                        Learn more
+                        <svg class="three-col-button-icon three-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </article>
+
+    </div>
+</section>
+
 
     </main>
 
-    <!-- footer -->
- 
-	<footer class="theme-dark text-center-desktop text-center-mobile">
-
-		<h2>Mary Smith</h2>
-
-		<h3>Front-end designer and developer</h3>
-
-		<ul class="footer-links">
-			<li><a href="#">Home</a></li>
-			<li><a href="portfolio/index.html">Portfolio</a></li>
-			<li><a href="store/index.html">Store</a></li>
-            <li><a href="contact/index.html">Contact</a></li>
-		</ul>
-
-		<ul class="footer-icons">
-			<li><a href="#" target="_blank"><i class="fab fa-linkedin"></i></a></li>
-			<li><a href="#" target="_blank"><i class="fab fa-github-square"></i></a></li>
-		</ul>
-
-		<p class="privacy"><a href="privacy.html">Privacy &amp; Legal</a></p>
-
-	</footer>
-
-    <script src="https://lunevedy.com/assets/js/lunevedy.js"></script>
 
 </body>
 </html>
-
