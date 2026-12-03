@@ -2,157 +2,647 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>index.html</title>
-    <meta name="description" content="I create digital experiences to promote products, services, and events.">
 
-	<!-- Preload large image -->
+    <title>Mary Smith 12345 | Portfolio Website</title>
+	<meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
+    
+    <!-- Link to Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-	<!-- Stylesheets -->
-    <link rel="stylesheet" href="https://lunevedy.com/assets/2.0/css/lunevedy.min.css" />
-    <link rel="stylesheet" href="assets/css/custom.css" />
+    <style type="text/tailwindcss">
 
-	<!-- Google Fonts -->
+        /* Paste all CSS styles here */
 
-    <!-- Font Awesome 6 icons. Delete if not using. -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+/* ===== Navbar ===== */
 
-    <style>
-        header .col-text h2 { line-height: 1.8 }
-        .col-1 > h3 { line-height: 1.8 } 
+@layer components {
+
+    /* Navbar: logo on the left, links on the right. Below lg (1024px)
+       the links move into a drop-down menu, opened by the menu button. */
+    .site-nav {
+        @apply relative z-50 w-full;
+    }
+
+    /* "Sticky": add site-nav-sticky. The navbar stays at the top of
+       the screen as the page scrolls, with a shadow to lift it. */
+    .site-nav-sticky {
+        @apply sticky top-0 shadow-md;
+    }
+
+    .site-nav-bar {
+        @apply flex w-full items-center justify-between gap-8 px-8 py-4 md:px-12 xl:px-24;
+    }
+
+    /* Logo: 200 x 40 pixels */
+    .site-nav-logo {
+        @apply block shrink-0;
+    }
+
+    .site-nav-logo img {
+        @apply block h-10 w-auto;
+    }
+
+    /* Menu button: shown below lg only. The script swaps the
+       menu icon for a close icon while the menu is open. */
+    .site-nav-toggle {
+        @apply inline-flex size-11 cursor-pointer items-center justify-center rounded-md lg:hidden;
+    }
+
+    .site-nav-toggle svg {
+        @apply size-7;
+    }
+
+    .site-nav-icon-close,
+    .site-nav-open .site-nav-icon-open {
+        @apply hidden;
+    }
+
+    .site-nav-open .site-nav-icon-close {
+        @apply block;
+    }
+
+    /* Links. Below lg: a drop-down panel under the bar, shown when
+       the script adds site-nav-open to the nav. From lg: a row. */
+    .site-nav-menu {
+        @apply absolute inset-x-0 top-full hidden flex-col px-8 pt-2 pb-6 shadow-lg md:px-12 lg:static lg:flex lg:flex-row lg:items-center lg:gap-8 lg:p-0 lg:shadow-none;
+    }
+
+    .site-nav-open .site-nav-menu {
+        @apply flex;
+    }
+
+    .site-nav-link {
+        @apply block py-3 text-lg font-medium transition-colors lg:py-2 lg:text-lg;
+    }
+
+    /* The link to the page you are on: add aria-current="page" */
+    .site-nav-link[aria-current="page"] {
+        @apply font-semibold;
+    }
+
+    /* Last link as a button: its shape and colours are classes in the HTML */
+    .site-nav-button {
+        @apply mt-3 inline-flex items-center justify-center border-2 border-transparent px-5 py-2 text-base font-semibold transition-colors lg:mt-0;
+    }
+
+    .site-nav-toggle:focus-visible,
+    .site-nav-logo:focus-visible,
+    .site-nav-link:focus-visible,
+    .site-nav-button:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+    }
+
+}
+
+/* ===== Hero (split) ===== */
+
+@layer components {
+
+    .hero {
+        @apply flex w-full items-center justify-center px-6 py-16 md:px-12 md:py-16;
+    }
+
+    /* Two columns from lg (1024px): text and image side by side,
+       vertically centred. Below lg they stack, text first. */
+    .hero-split-grid {
+        @apply mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16;
+    }
+
+    .hero-content {
+        @apply w-full min-w-0;
+    }
+
+    /* Image: fills its column at its natural 4:3 shape */
+    .hero-split-image {
+        @apply block h-auto w-full;
+    }
+
+    .hero-min-height {
+        @apply min-h-[480px] md:min-h-[85vh];
+    }
+
+    .hero h1 {
+        @apply font-sans text-6xl md:text-7xl xl:text-8xl font-normal leading-[1.1] tracking-tight ;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .hero h2 {
+        @apply mt-6 font-sans font-normal leading-snug text-2xl md:text-3xl lg:text-3xl xl:text-4xl;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    /* Buttons: links styled as buttons */
+    .hero-buttons {
+        @apply mt-10 flex flex-wrap gap-4 md:gap-x-6;
+    }
+
+    .hero-button {
+        @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+    }
+
+    .hero-button-secondary {
+        @apply bg-transparent;
+    }
+
+    /* Optional icon after the button text */
+    .hero-button-icon {
+        @apply size-5 shrink-0 transition-transform duration-200;
+    }
+
+    /* Arrows nudge in their direction on hover */
+    .hero-button:hover .hero-icon-nudge-right {
+        @apply motion-safe:translate-x-0.75;
+    }
+
+}
+
+
+/* ===== Three-column section ===== */
+
+@layer components {
+
+    .three-col {
+        @apply w-full px-8 pt-12 pb-12 lg:px-12 xl:pt-16 xl:pb-16;
+    }
+
+    /* Intro: centred above the columns, with a maximum width from md up.
+       text-lg sets the size of 1ch for the max widths
+       (64ch is about 730px, 80ch about 910px, 102ch about 1160px). */
+    .three-col-intro {
+        @apply mx-auto mb-12 w-full text-center text-lg md:mb-16 md:max-w-[64ch] lg:max-w-[80ch] xl:max-w-[102ch];
+    }
+
+    .three-col-intro h2 {
+        @apply font-light tracking-tight;
+        @apply text-4xl md:text-5xl xl:text-6xl;
+        @apply leading-12 md:leading-tight;
+    }
+
+    /* Larger heading: add three-col-large */
+    .three-col-intro h2.three-col-large {
+        @apply text-5xl md:text-6xl xl:text-7xl;
+        @apply leading-13 md:leading-16 xl:leading-20;
+    }
+
+    .three-col-intro p {
+        @apply mt-3 leading-normal;
+        @apply text-xl md:text-2xl xl:text-3xl;
+    }
+
+    /* Larger intro text: add three-col-large */
+    .three-col-intro p.three-col-large {
+        @apply leading-snug text-2xl md:text-3xl xl:text-4xl;
+    }
+
+    /* "Intro alignment: Left": add three-col-intro-left to the section.
+       The intro lines up with the left edge of the cards, and its
+       text stays a readable width. */
+    .three-col-intro-left .three-col-intro {
+        @apply max-w-[460px] text-left lg:max-w-[1356px];
+    }
+
+    .three-col-intro-left .three-col-intro > * {
+        /* Same widths as the centred intro. In px, because ch here would
+           be measured on each heading or paragraph's own, larger text. */
+        @apply md:max-w-[728px] lg:max-w-[910px] xl:max-w-[1160px];
+    }
+
+    /* Three columns from lg (1024px). Below that, one centred
+       column no wider than the images (460px), so they never stretch. */
+    .three-col-grid {
+        @apply mx-auto grid w-full max-w-[460px] grid-cols-1 gap-12 lg:max-w-[1356px] lg:grid-cols-3 lg:gap-x-16 lg:gap-y-16;
+    }
+
+    .three-col-card {
+        @apply flex flex-col;
+    }
+
+    .three-col-card img {
+        @apply block h-auto w-full;
+    }
+
+    .three-col-card h3 {
+        @apply mt-5 text-xl md:text-2xl xl:text-3xl font-normal leading-snug;
+    }
+
+    .three-col-card p {
+        @apply mt-2 text-lg xl:text-xl leading-normal;
+    }
+
+    /* Column background: coloured cards with padding and rounded corners;
+       the image runs edge to edge across the top. */
+    .three-col-card-bg .three-col-card {
+        @apply overflow-hidden rounded-xl;
+    }
+
+    .three-col-card-bg .three-col-card-body {
+        @apply px-6 pb-6;
+    }
+
+    /* Card icons: shown instead of the image. Size and colour are
+       classes in the HTML. */
+    .three-col-icon {
+        @apply block shrink-0;
+    }
+
+    .three-col-card-bg .three-col-icon {
+        @apply mx-6 mt-6;
+    }
+
+    /* Card borders: add three-col-bordered to the section. The card gets
+       padding, so the image sits inside the border. Thickness, corners,
+       shadow and colours are classes on each card in the HTML. */
+    .three-col-bordered .three-col-card {
+        @apply p-4;
+    }
+
+    .three-col-bordered .three-col-card-body {
+        @apply px-0 pb-0;
+    }
+
+    .three-col-bordered .three-col-icon {
+        @apply m-0;
+    }
+
+    /* Rounded cards: slightly smaller rounded corners on the image */
+    .three-col-bordered .three-col-card.rounded-xl img,
+    .three-col-bordered .three-col-card.rounded-xl .three-col-image {
+        @apply rounded-lg;
+    }
+
+    /* The image sits in a frame, so it can zoom within it on hover. */
+    .three-col-image {
+        @apply block overflow-hidden;
+    }
+
+    .three-col-image img,
+    .three-col-icon {
+        transition: transform 300ms ease-out, filter 300ms ease-out;
+    }
+
+    /* Whole card is a link: the button's clickable area stretches
+       over the card. Hovering anywhere on it (or tabbing to the
+       button) zooms and darkens the image, or enlarges the icon. */
+    .three-col-card:has(.three-col-button) {
+        @apply relative;
+    }
+
+    .three-col-button::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    .three-col-card:has(.three-col-button:hover) .three-col-image img,
+    .three-col-card:has(.three-col-button:focus-visible) .three-col-image img {
+        transform: scale(1.05);
+        filter: brightness(0.85);
+    }
+
+    .three-col-card:has(.three-col-button:hover) .three-col-icon,
+    .three-col-card:has(.three-col-button:focus-visible) .three-col-icon {
+        transform: scale(1.1);
+    }
+
+    /* Bordered cards also lift slightly. Cards without a shadow
+       get a soft one while lifted. */
+    .three-col-bordered .three-col-card {
+        transition: translate 300ms ease-out, box-shadow 300ms ease-out;
+    }
+
+    .three-col-bordered .three-col-card:has(.three-col-button:hover),
+    .three-col-bordered .three-col-card:has(.three-col-button:focus-visible) {
+        translate: 0 -4px;
+    }
+
+    .three-col-bordered .three-col-card:not([class*="shadow"]):has(.three-col-button:hover),
+    .three-col-bordered .three-col-card:not([class*="shadow"]):has(.three-col-button:focus-visible) {
+        box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.2);
+    }
+
+    /* Reduced motion: keep the darkening and shadow, drop the
+       zoom and lift */
+    @media (prefers-reduced-motion: reduce) {
+        .three-col-card .three-col-image img,
+        .three-col-card .three-col-icon {
+            transform: none !important;
+        }
+
+        .three-col-bordered .three-col-card {
+            translate: none !important;
+        }
+    }
+
+    /* Card buttons: the last item in each card. The card body stretches,
+       so buttons line up along the bottom of each row of cards. */
+    .three-col-card-body {
+        @apply flex flex-1 flex-col;
+    }
+
+    .three-col-buttons {
+        @apply mt-auto flex flex-wrap gap-4 pt-6;
+    }
+
+    /* A link styled as a button; its shape and colours are classes in the HTML. */
+    .three-col-button {
+        @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base xl:text-lg font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+    }
+
+    /* Optional icon after the button text */
+    .three-col-button-icon {
+        @apply size-5 shrink-0 transition-transform duration-200;
+    }
+
+    /* Arrows nudge in their direction on hover */
+    .three-col-button:hover .three-col-icon-nudge-right {
+        @apply motion-safe:translate-x-0.75;
+    }
+
+    .three-col-button:hover .three-col-icon-nudge-up-right {
+        @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+    }
+
+    /* "Card alignment: Centre": add three-col-cards-centre to the section.
+       Everything in each card is centred: icon, H3, text and button. */
+    .three-col-cards-centre .three-col-card {
+        @apply text-center;
+    }
+
+    .three-col-cards-centre .three-col-card .three-col-icon {
+        @apply mx-auto;
+    }
+
+    .three-col-cards-centre .three-col-buttons {
+        @apply justify-center;
+    }
+
+    /* Edited text stays plain and wraps safely */
+    .three-col-intro h2,
+    .three-col-intro p,
+    .three-col-card h3,
+    .three-col-card p {
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+
+    /* Badge: a short label above the H2. Its shape, weight and
+       colours are classes in the HTML. */
+    .three-col-badge {
+        @apply mb-5 inline-block px-3 py-1.5 text-sm font-normal;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .three-col .three-col-badge + * {
+        @apply mt-0;
+    }
+
+}
+
+
+/* ===== Footer ===== */
+
+@layer components {
+
+    /* Footer: name, tagline, links and social icons, with a
+       copyright bar underneath. Centred unless site-footer-left
+       is added to the footer. */
+    .site-footer {
+        @apply w-full;
+    }
+
+    .site-footer-main {
+        @apply px-6 py-12 md:px-12 md:py-16;
+    }
+
+    .site-footer-inner {
+        @apply mx-auto flex w-full max-w-6xl flex-col items-center text-center;
+    }
+
+    .site-footer-left .site-footer-inner {
+        @apply items-start text-left;
+    }
+
+    .site-footer-name {
+        @apply font-normal leading-tight tracking-tight text-5xl lg:text-6xl;
+        overflow-wrap: anywhere;
+    }
+
+    .site-footer-tagline {
+        @apply mt-3 leading-snug text-2xl md:text-3xl lg:text-4xl;
+        overflow-wrap: anywhere;
+    }
+
+    /* Links: a list inside a nav, underlined in both states */
+    .site-footer-nav {
+        @apply mt-8;
+    }
+
+    .site-footer-links {
+        @apply flex flex-wrap justify-center gap-x-10 gap-y-3;
+    }
+
+    .site-footer-left .site-footer-links {
+        @apply justify-start;
+    }
+
+    .site-footer-link {
+        @apply underline decoration-[0.06em] underline-offset-[0.4em] transition-colors text-lg md:text-xl lg:text-2xl;
+    }
+
+    /* Social icons: each link has an aria-label, because an icon
+       on its own says nothing to a screen reader. */
+    .site-footer-social {
+        @apply mt-12 flex flex-wrap justify-center gap-8 md:gap-10 lg:gap-12;
+    }
+
+    .site-footer-left .site-footer-social {
+        @apply justify-start;
+    }
+
+    .site-footer-social a {
+        @apply inline-flex transition-colors;
+    }
+
+    .site-footer-icon {
+        @apply size-8;
+    }
+
+    .site-footer-link:focus-visible,
+    .site-footer-social a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+        border-radius: 2px;
+    }
+
+    /* Whatever comes first starts at the top */
+    .site-footer-inner > :first-child {
+        @apply mt-0;
+    }
+
+    /* Copyright bar */
+    .site-footer-bottom {
+        @apply px-6 py-5 text-center text-base md:px-12;
+    }
+
+    .site-footer-bottom p {
+        @apply mx-auto max-w-6xl;
+    }
+
+    .site-footer-left .site-footer-bottom {
+        @apply text-left;
+    }
+
+}
+
     </style>
-
 </head>
-
 
 <body>
 
-    <!-- menu and 'hero block' header -->
-    <nav class="theme-dark"><div class="container-menu">
-        <a href="#" class="brand">
-            <img src="assets/img/website-logo-sample.png" alt="Sample website logo">
-        </a>
-    
-        <div class="container-menu-links">
-    
-            <div class="nav-toggle" id="nav-toggle-btn">
-                <div class="bar-1"></div>
-                <div class="bar-2"></div>
-                <div class="bar-3"></div>
+<!-- Navbar: replaces the empty <nav> in the starter page.
+     Copy JS too: the script opens and closes the menu on phones. -->
+<!-- aria-current="page" marks the link to the page you are on.
+     On each page, move it to that page's link. -->
+<nav class="site-nav bg-slate-900" aria-label="Main">
+    <div class="site-nav-bar">
+        <a href="index.html" class="site-nav-logo"><img src="assets/img/logo-white.png" alt="Mary Smith"></a>
+        <button type="button" class="site-nav-toggle text-slate-300" aria-expanded="false" aria-controls="site-nav-menu" aria-label="Menu">
+            <svg class="site-nav-icon-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+            <svg class="site-nav-icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+        <ul id="site-nav-menu" class="site-nav-menu bg-slate-900">
+            <li><a href="index.html" class="site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300" aria-current="page">HOME</a></li>
+            <li><a href="portfolio/index.html" class="site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300">PORTFOLIO</a></li>
+            <li><a href="store/index.html" class="site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300">STORE</a></li>
+            <li><a href="contact/index.html" class="site-nav-button rounded-lg bg-sky-300 text-slate-900 hover:bg-sky-500">CONTACT</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero (split) -->
+<header class="hero hero-min-height bg-sky-950 bg-[linear-gradient(180deg,var(--color-sky-950),50%,var(--color-slate-900))]">
+    <div class="hero-split-grid">
+
+        <div class="hero-content">
+            <h1 class="text-slate-50 tracking-[-0.050em] font-normal">Mary <br class="max-md:hidden"><span class="text-blue-400">Smith</span></h1>
+            <h2 class="text-slate-300 tracking-[-0.025em] font-normal">I am an innovative front-end developer who loves to build human-friendly interfaces.</h2>
+            <div class="hero-buttons">
+                <a href="contact/index.html" class="hero-button rounded-lg bg-sky-300 text-slate-900 hover:bg-sky-200">
+                    Get in touch
+                    <svg class="hero-button-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+                </a>
+                <a href="portfolio/index.html" class="hero-button hero-button-secondary rounded-lg border-sky-300 text-sky-300 hover:border-sky-200 hover:text-sky-200">
+                    View my work
+                    <svg class="hero-button-icon hero-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                </a>
             </div>
-    
-            <ul class="links-wrapper">
-                <li><a href="#">Home</a></li>
-                <li><a href="portfolio/index.html">Portfolio</a></li>
-                <li><a href="store/index.html">Store</a></li>
-                <li><a class="btn btn-solid btn-soft" id="btn-cta" href="contact/index.html"><span>Contact</span> <i class="fa-regular fa-envelope"></i></a></li>
-            </ul>
-        </div></div></nav>
-    
-           <!-- header starts here -->
-    
-        <header class="theme-dark cols-2-half text-center-mobile">
-    
-            <div class="col-2 col-text">
-                <div class="badge">WELCOME</div>
-                <h1>Mary Smith</h1>
-                <h2>I am an innovative front-end developer who loves to build human-friendly interfaces.</h2>
-    
-                <div class="container-btn">
-                    <a href="portfolio/index.html" class="btn btn-solid btn-soft"><span>View my work</span><i class="fa-regular fa-folder-open"></i></a><a href="contact/index.html" class="btn btn-outline btn-soft"><span>Get in touch</span><i class="fa-regular fa-envelope"></i></a>
-                </div>
-    
-            </div>
-    
-            <div class="col-2 col-visual">
-                <figure>
-                    <img src="https://lunevedy.com/ui/assets/img/1024x618-shopping-bag.jpg" alt="Placeholder image">
-                </figure>
-            </div>
-    
-        </header>
-    
-    
-        <!-- header ends here -->
-    
-    <!-- main content with sections -->
+        </div>
+
+        <div class="hero-split-media">
+            <img class="hero-split-image" src="assets/img/home-page.jpg" alt="Home Page image" fetchpriority="high">
+        </div>
+
+    </div>
+</header>
+
+
+
     <main>
 
-	<!-- section starts here -->
+<!-- Three-column section -->
+<section class="three-col bg-slate-900">
 
-    <section class="theme-dark section-selector-1 w-1356px">
-
-		<div class="col-1 text-center w-820px">
-			<h2>Recent projects</h2>
-			<h3>Below you can see some examples of my recent work. Check out my complete portfolio of <a href="portfolio/index.html">web design</a> projects. Have a project you would like to discuss? <a href="contact/index.html">Let's make something great together!</a> </h3>
-		</div>
-
-		<!-- Begin three-column flexbox grid -->
-		<div class="flex-cols-3 cols-gap-4">
-
-			<div class="col-3">
-				<figure class="photos-zoom photos-brightness" style="overflow: hidden;">
-					<a href="portfolio/fashion/index.html"><img src="assets/img/project-fashion.jpg" alt="Fashion retailer project"></a>
-				</figure>
-				<h3>Snazzy Fashion</h3>
-				<p>A web page for a fashion retailer with a background video that plays in a continuous loop.</p>
-				<a href="portfolio/fashion/index.html" class="btn btn-solid btn-soft"><span>View project</span><i class="fas fa-arrow-right"></i></a>
-			</div>
+      <div class="three-col-intro">
+        <h2 class="text-sky-300 font-normal">Recent projects</h2>
+        <p class="text-slate-200">Below you can see some examples of my recent work. Check out my complete portfolio of <a href="portfolio/index.html" class="text-sky-300 hover:text-sky-500 underline">frontend development</a> projects. Have a project you would like to discuss? <a href="contact/index.html" class="text-sky-300 hover:text-sky-500 underline">Let's make something great together!</a></p>
+    </div>
 
 
-			<div class="col-3">
-				<figure class="photos-zoom photos-brightness" style="overflow: hidden;">
-					<a href="portfolio/smoothies/index.html"><img src="assets/img/project-smoothie.jpg" alt="Placeholder image"></a>
-				</figure>
-				<h3>Smooth Smoothies</h3>
-				<p>A multi-column, flexbox-based page layout and hero image with a tinted overlay.</p>
-				<a href="portfolio/smoothies/index.html" class="btn btn-solid btn-soft"><span>View project</span><i class="fas fa-arrow-right"></i></a>
-			</div>
+    <div class="three-col-grid">
 
-            <div class="col-3">
-				<figure class="photos-zoom photos-brightness" style="overflow: hidden;">
-					<a href="portfolio/crypto-wallet/index.html"><img src="assets/img/project-crypto-wallet.jpg" alt="Placeholder image"></a>
-				</figure>
-				<h3>Crypto Wallet</h3>
-				<p> A dark-themed responsive single-page website for a fictitious crypto wallet.</p>
-				<a href="portfolio/crypto-wallet/index.html" class="btn btn-solid btn-soft"><span>View project</span><i class="fas fa-arrow-right"></i></a>
-			</div>
+        <article class="three-col-card">
+            <div class="three-col-image"><img src="assets/img/project-crypto-wallet.jpg" alt="Crypto Wallet" loading="lazy" decoding="async"></div>
+            <div class="three-col-card-body">
+                <h3 class="text-sky-200 font-normal">Crypto Wallet</h3>
+                <p class="text-slate-300">A dark-themed responsive single-page website for a fictitious crypto wallet.</p>
+                <div class="three-col-buttons">
+                    <a href="portfolio/crypto-wallet/index.html" class="three-col-button rounded-full bg-sky-300 text-slate-900 hover:bg-sky-200">
+                        Learn more
+                        <svg class="three-col-button-icon three-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </article>
 
-		</div>
-		<!-- End three-column flexbox grid -->
+        <article class="three-col-card">
+            <div class="three-col-image"><img src="assets/img/project-fashion.jpg" alt="Snazzy Fashion" loading="lazy" decoding="async"></div>
+            <div class="three-col-card-body">
+                <h3 class="text-sky-200 font-normal">Snazzy Fashion</h3>
+                <p class="text-slate-300">A web page for a fashion retailer with a background video that plays in a continuous loop.</p>
+                <div class="three-col-buttons">
+                    <a href="fashion/index.html" class="three-col-button rounded-full bg-sky-300 text-slate-900 hover:bg-sky-200">
+                        Learn more
+                        <svg class="three-col-button-icon three-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </article>
 
-	</section>
+        <article class="three-col-card">
+            <div class="three-col-image"><img src="assets/img/project-smoothie.jpg" alt="Smooth Smoothies" loading="lazy" decoding="async"></div>
+            <div class="three-col-card-body">
+                <h3 class="text-sky-200 font-normal">Smooth Smoothies</h3>
+                <p class="text-slate-300">A multi-column, grid-based page layout and hero image with a tinted overlay.</p>
+                <div class="three-col-buttons">
+                    <a href="portfolio/smoothies/index.html" class="three-col-button rounded-full bg-sky-300 text-slate-900 hover:bg-sky-200">
+                        Learn more
+                        <svg class="three-col-button-icon three-col-icon-nudge-right" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </article>
 
-	<!-- section ends here -->
+
+    </div>
+</section>
+
 
     </main>
 
-    <!-- footer -->
- 
-	<footer class="theme-dark text-center-desktop text-center-mobile">
+<!-- Footer: replaces the empty <footer> in the starter page -->
+<footer class="site-footer">
+    <div class="site-footer-main bg-sky-950">
+        <div class="site-footer-inner">
+            <p class="site-footer-name text-white font-bold">Mary Smith</p>
+            <p class="site-footer-tagline text-slate-300 italic">Frontend Developer</p>
+            <nav class="site-footer-nav" aria-label="Footer">
+                <ul class="site-footer-links">
+                    <li><a href="index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Home</a></li>
+                    <li><a href="portfolio/index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Portfolio</a></li>
+                    <li><a href="store/index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Store</a></li>
+                    <li><a href="contact/index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Contact</a></li>
 
-		<h2>Mary Smith</h2>
+                    <li><a href="privacy.html" class="site-footer-link text-sky-300 hover:text-sky-100">Legal &amp; Privacy</a></li>
+                </ul>
+            </nav>
+            <ul class="site-footer-social" aria-label="Social media">
+                <li><a href="https://www.linkedin.com/" aria-label="LinkedIn" class="text-sky-300 hover:text-sky-100"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+                <li><a href="https://github.com/" aria-label="GitHub" class="text-sky-300 hover:text-sky-100"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="site-footer-bottom bg-slate-900">
+        <p class="text-slate-300">Copyright © 2026 Mary Smith. All rights reserved.</p>
+    </div>
+</footer>
 
-		<h3>Front-end designer and developer</h3>
-
-		<ul class="footer-links">
-			<li><a href="#">Home</a></li>
-			<li><a href="portfolio/index.html">Portfolio</a></li>
-			<li><a href="store/index.html">Store</a></li>
-            <li><a href="contact/index.html">Contact</a></li>
-		</ul>
-
-		<ul class="footer-icons">
-			<li><a href="#" target="_blank"><i class="fab fa-linkedin"></i></a></li>
-			<li><a href="#" target="_blank"><i class="fab fa-github-square"></i></a></li>
-		</ul>
-
-		<p class="privacy"><a href="privacy.html">Privacy &amp; Legal</a></p>
-
-	</footer>
-
-    <script src="https://lunevedy.com/assets/js/lunevedy.js"></script>
+<script src="assets/js/menus.js"></script>
 
 </body>
 </html>
