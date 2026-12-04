@@ -14,6 +14,87 @@
 
         /* Paste all CSS styles here */
 
+ /* Navbar: logo on the left, links on the right. Below lg (1024px)
+       the links move into a drop-down menu, opened by the menu button. */
+    .site-nav {
+        @apply relative z-50 w-full;
+    }
+
+    /* "Sticky": add site-nav-sticky. The navbar stays at the top of
+       the screen as the page scrolls, with a shadow to lift it. */
+    .site-nav-sticky {
+        @apply sticky top-0 shadow-md;
+    }
+
+    .site-nav-bar {
+        @apply flex w-full items-center justify-between gap-8 px-8 py-4 md:px-12 xl:px-24;
+    }
+
+    /* Logo: 200 x 40 pixels */
+    .site-nav-logo {
+        @apply block shrink-0;
+    }
+
+    .site-nav-logo img {
+        @apply block h-10 w-auto;
+    }
+
+    /* Menu button: shown below lg only. The script swaps the
+       menu icon for a close icon while the menu is open. */
+    .site-nav-toggle {
+        @apply inline-flex size-11 cursor-pointer items-center justify-center rounded-md lg:hidden;
+    }
+
+    .site-nav-toggle svg {
+        @apply size-7;
+    }
+
+    .site-nav-icon-close,
+    .site-nav-open .site-nav-icon-open {
+        @apply hidden;
+    }
+
+    .site-nav-open .site-nav-icon-close {
+        @apply block;
+    }
+
+    /* Links. Below lg: a drop-down panel under the bar, shown when
+       the script adds site-nav-open to the nav. From lg: a row. */
+    .site-nav-menu {
+        @apply absolute inset-x-0 top-full hidden flex-col px-8 pt-2 pb-6 shadow-lg md:px-12 lg:static lg:flex lg:flex-row lg:items-center lg:gap-8 lg:p-0 lg:shadow-none;
+    }
+
+    .site-nav-open .site-nav-menu {
+        @apply flex;
+    }
+
+    .site-nav-link {
+        @apply block py-3 text-lg font-medium transition-colors lg:py-2 lg:text-lg;
+    }
+
+    /* The link to the page you are on: add aria-current="page" */
+    .site-nav-link[aria-current="page"] {
+        @apply font-semibold;
+    }
+
+    /* Last link as a button: its shape and colours are classes in the HTML */
+    .site-nav-button {
+        @apply mt-3 inline-flex items-center justify-center border-2 border-transparent px-5 py-2 text-base font-semibold transition-colors lg:mt-0;
+    }
+
+    .site-nav-toggle:focus-visible,
+    .site-nav-logo:focus-visible,
+    .site-nav-link:focus-visible,
+    .site-nav-button:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+    }
+
+
+
+
+
+
 /* ===== Hero ===== */
 
 
@@ -394,6 +475,24 @@
 
 <body>
 
+    <nav class="site-nav bg-slate-900" aria-label="Main">
+    <div class="site-nav-bar">
+        <a href="../index.html" class="site-nav-logo"><img src="../assets/img/logo-white.png" alt="Mary Smith"></a>
+        <button type="button" class="site-nav-toggle text-slate-300" aria-expanded="false" aria-controls="site-nav-menu" aria-label="Menu">
+            <svg class="site-nav-icon-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+            <svg class="site-nav-icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+        <ul id="site-nav-menu" class="site-nav-menu bg-slate-900">
+            <li><a href="../index.html" class="site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300">HOME</a></li>
+            <li><a href="../portfolio/index.html" class="site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300">PORTFOLIO</a></li>
+            <li><a href="index.html" class="site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300" aria-current="page">STORE</a></li>
+            <li><a href="../contact/index.html" class="site-nav-button rounded-lg bg-sky-300 text-slate-900 hover:bg-sky-500">CONTACT</a></li>
+        </ul>
+    </div>
+</nav>
+
+
+
 <!-- Hero -->
 <header class="hero bg-sky-950">
     <div class="hero-content">
@@ -499,6 +598,6 @@
         <p class="text-slate-200">Copyright © 2026 Mary Smith. All rights reserved.</p>
     </div>
 </footer>
-
+<script src="../assets/js/menus.js"></script>
 </body>
 </html>
