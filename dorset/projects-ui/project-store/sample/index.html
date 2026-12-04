@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mary Smith 12345 | Amazon Affiliate Book Store</title>
+	<meta name="description" content="A selection of hand-picked quality books from Amazon to enhance your web design, web development, and digital business skills.">
+    
+    <!-- Link to Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+
+        /* Paste all CSS styles here */
+
+/* ===== Hero ===== */
+
+
+@layer components {
+
+    .hero {
+        @apply flex w-full items-center px-8 py-16 md:px-12 md:pt-12 md:pb-14 py-14 xl:px-24;
+    }
+
+    .hero-content {
+        @apply w-full max-w-5xl xl:max-w-6xl;
+    }
+
+    .hero h1 {
+        @apply font-sans font-normal leading-[1.1] tracking-tight text-5xl md:text-6xl lg:text-8xl;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .hero h2 {
+        @apply mt-8 font-sans font-normal leading-snug text-2xl lg:text-3xl xl:text-4xl;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+}
+
+
+/* ===== Four-column section ===== */
+
+@layer components {
+
+    .four-col {
+        @apply w-full px-8 pt-12 pb-12 lg:px-12 xl:pt-16 xl:pb-16;
+    }
+
+    /* Intro: centred above the columns, with a maximum width from md up.
+       text-lg sets the size of 1ch for the max widths
+       (64ch is about 730px, 80ch about 910px, 102ch about 1160px). */
+    .four-col-intro {
+        @apply mx-auto mb-12 w-full text-center text-lg md:mb-16 md:max-w-[64ch] lg:max-w-[80ch] xl:max-w-[102ch];
+    }
+
+    .four-col-intro h2 {
+        @apply font-light tracking-tight;
+        @apply text-4xl md:text-5xl xl:text-6xl;
+        @apply leading-12 md:leading-tight;
+    }
+
+    /* Larger heading: add four-col-large */
+    .four-col-intro h2.four-col-large {
+        @apply text-5xl md:text-6xl xl:text-7xl;
+        @apply leading-13 md:leading-16 xl:leading-20;
+    }
+
+    .four-col-intro p {
+        @apply mt-3 leading-normal;
+        @apply text-xl md:text-2xl xl:text-3xl;
+    }
+
+    /* Larger intro text: add four-col-large */
+    .four-col-intro p.four-col-large {
+        @apply leading-snug text-2xl md:text-3xl xl:text-4xl;
+    }
+
+    /* "Intro alignment: Left": add four-col-intro-left to the section.
+       The intro lines up with the left edge of the cards, and its
+       text stays a readable width. */
+    .four-col-intro-left .four-col-intro {
+        @apply max-w-[460px] text-left md:max-w-[1356px];
+    }
+
+    .four-col-small-2.four-col-intro-left .four-col-intro {
+        @apply max-w-[1356px];
+    }
+
+    .four-col-intro-left .four-col-intro > * {
+        /* Same widths as the centred intro. In px, because ch here would
+           be measured on each heading or paragraph's own, larger text. */
+        @apply md:max-w-[728px] lg:max-w-[910px] xl:max-w-[1160px];
+    }
+
+    /* Phones: one centred column no wider than the images (460px).
+       From md (768px): two columns. From xl (1280px): four columns. */
+    .four-col-grid {
+        @apply mx-auto grid w-full max-w-[460px] grid-cols-1 gap-12 md:max-w-[1356px] md:grid-cols-2 md:gap-x-14 md:gap-y-12 xl:grid-cols-4 xl:gap-x-18;
+    }
+
+    /* Optional: two columns on phones too */
+    .four-col-small-2 .four-col-grid {
+        @apply max-w-[1356px] grid-cols-2 gap-x-4 gap-y-8 md:gap-x-8 md:gap-y-12 xl:grid-cols-4 xl:gap-x-6;
+    }
+
+    .four-col-card {
+        @apply flex flex-col;
+    }
+
+    .four-col-card img {
+        @apply block h-auto w-full;
+    }
+
+    /* Fixed card text sizes, which suit the narrow columns */
+    .four-col-card h3 {
+        @apply mt-4 text-2xl md:text-2xl font-normal leading-snug;
+    }
+
+    .four-col-card p {
+        @apply mt-1 text-lg md:text-xl leading-normal;
+    }
+
+    /* Column background: coloured cards with padding and rounded corners;
+       the image runs edge to edge across the top. */
+    .four-col-card-bg .four-col-card {
+        @apply overflow-hidden rounded-xl;
+    }
+
+    .four-col-card-bg .four-col-card-body {
+        @apply px-6 pb-6;
+    }
+
+    /* Card icons: shown instead of the image. Size and colour are
+       classes in the HTML. */
+    .four-col-icon {
+        @apply block shrink-0;
+    }
+
+    .four-col-card-bg .four-col-icon {
+        @apply mx-6 mt-6;
+    }
+
+    /* Card borders: add four-col-bordered to the section. The card gets
+       padding, so the image sits inside the border. Thickness, corners,
+       shadow and colours are classes on each card in the HTML. */
+    .four-col-bordered .four-col-card {
+        @apply p-3;
+    }
+
+    .four-col-bordered .four-col-card-body {
+        @apply px-0 pb-0;
+    }
+
+    .four-col-bordered .four-col-icon {
+        @apply m-0;
+    }
+
+    /* Rounded cards: slightly smaller rounded corners on the image */
+    .four-col-bordered .four-col-card.rounded-xl img,
+    .four-col-bordered .four-col-card.rounded-xl .four-col-image {
+        @apply rounded-lg;
+    }
+
+    /* The image sits in a frame, so it can zoom within it on hover. */
+    .four-col-image {
+        @apply block overflow-hidden;
+    }
+
+    .four-col-image img,
+    .four-col-icon {
+        transition: transform 300ms ease-out, filter 300ms ease-out;
+    }
+
+    /* Whole card is a link: the button's clickable area stretches
+       over the card. Hovering anywhere on it (or tabbing to the
+       button) zooms and darkens the image, or enlarges the icon. */
+    .four-col-card:has(.four-col-button) {
+        @apply relative;
+    }
+
+    .four-col-button::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    .four-col-card:has(.four-col-button:hover) .four-col-image img,
+    .four-col-card:has(.four-col-button:focus-visible) .four-col-image img {
+        transform: scale(1.05);
+        filter: brightness(0.85);
+    }
+
+    .four-col-card:has(.four-col-button:hover) .four-col-icon,
+    .four-col-card:has(.four-col-button:focus-visible) .four-col-icon {
+        transform: scale(1.1);
+    }
+
+    /* Bordered cards also lift slightly. Cards without a shadow
+       get a soft one while lifted. */
+    .four-col-bordered .four-col-card {
+        transition: translate 300ms ease-out, box-shadow 300ms ease-out;
+    }
+
+    .four-col-bordered .four-col-card:has(.four-col-button:hover),
+    .four-col-bordered .four-col-card:has(.four-col-button:focus-visible) {
+        translate: 0 -4px;
+    }
+
+    .four-col-bordered .four-col-card:not([class*="shadow"]):has(.four-col-button:hover),
+    .four-col-bordered .four-col-card:not([class*="shadow"]):has(.four-col-button:focus-visible) {
+        box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.2);
+    }
+
+    /* Reduced motion: keep the darkening and shadow, drop the
+       zoom and lift */
+    @media (prefers-reduced-motion: reduce) {
+        .four-col-card .four-col-image img,
+        .four-col-card .four-col-icon {
+            transform: none !important;
+        }
+
+        .four-col-bordered .four-col-card {
+            translate: none !important;
+        }
+    }
+
+    /* Card buttons: the last item in each card. The card body stretches,
+       so buttons line up along the bottom of each row of cards. */
+    .four-col-card-body {
+        @apply flex flex-1 flex-col;
+    }
+
+    .four-col-buttons {
+        @apply mt-auto flex flex-wrap gap-4 pt-6;
+    }
+
+    /* A link styled as a button; its shape and colours are classes in the HTML. */
+    .four-col-button {
+        @apply inline-flex items-center justify-center gap-2 border-2 border-transparent px-5 py-2.5 text-base lg:text-lg font-semibold no-underline transition-colors duration-200 focus-visible:outline-offset-4;
+    }
+
+    /* Optional icon after the button text */
+    .four-col-button-icon {
+        @apply size-4 shrink-0 transition-transform duration-200;
+    }
+
+    /* Arrows nudge in their direction on hover */
+    .four-col-button:hover .four-col-icon-nudge-right {
+        @apply motion-safe:translate-x-0.75;
+    }
+
+    .four-col-button:hover .four-col-icon-nudge-up-right {
+        @apply motion-safe:translate-x-0.5 motion-safe:-translate-y-0.5;
+    }
+
+    /* "Card alignment: Centre": add four-col-cards-centre to the section.
+       Everything in each card is centred: icon, H3, text and button. */
+    .four-col-cards-centre .four-col-card {
+        @apply text-center;
+    }
+
+    .four-col-cards-centre .four-col-card .four-col-icon {
+        @apply mx-auto;
+    }
+
+    .four-col-cards-centre .four-col-buttons {
+        @apply justify-center;
+    }
+
+    /* Edited text stays plain and wraps safely */
+    .four-col-intro h2,
+    .four-col-intro p,
+    .four-col-card h3,
+    .four-col-card p {
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+
+    /* Badge: a short label above the H2. Its shape, weight and
+       colours are classes in the HTML. */
+    .four-col-badge {
+        @apply mb-5 inline-block px-3 py-1.5 text-sm font-normal;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .four-col .four-col-badge + * {
+        @apply mt-0;
+    }
+
+}
+/* ===== Footer ===== */
+
+@layer components {
+
+    /* Footer: name, tagline, links and social icons, with a
+       copyright bar underneath. Centred unless site-footer-left
+       is added to the footer. */
+    .site-footer {
+        @apply w-full;
+    }
+
+    .site-footer-main {
+        @apply px-6 py-12 md:px-12 md:py-16;
+    }
+
+    .site-footer-inner {
+        @apply mx-auto flex w-full max-w-6xl flex-col items-center text-center;
+    }
+
+    .site-footer-left .site-footer-inner {
+        @apply items-start text-left;
+    }
+
+    .site-footer-name {
+        @apply font-normal leading-tight tracking-tight text-5xl lg:text-6xl;
+        overflow-wrap: anywhere;
+    }
+
+    .site-footer-tagline {
+        @apply mt-3 leading-snug text-2xl md:text-3xl lg:text-4xl;
+        overflow-wrap: anywhere;
+    }
+
+    /* Links: a list inside a nav, underlined in both states */
+    .site-footer-nav {
+        @apply mt-8;
+    }
+
+    .site-footer-links {
+        @apply flex flex-wrap justify-center gap-x-10 gap-y-3;
+    }
+
+    .site-footer-left .site-footer-links {
+        @apply justify-start;
+    }
+
+    .site-footer-link {
+        @apply underline decoration-[0.06em] underline-offset-[0.4em] transition-colors text-lg md:text-xl lg:text-2xl;
+    }
+
+    /* Social icons: each link has an aria-label, because an icon
+       on its own says nothing to a screen reader. */
+    .site-footer-social {
+        @apply mt-12 flex flex-wrap justify-center gap-8 md:gap-10 lg:gap-12;
+    }
+
+    .site-footer-left .site-footer-social {
+        @apply justify-start;
+    }
+
+    .site-footer-social a {
+        @apply inline-flex transition-colors;
+    }
+
+    .site-footer-icon {
+        @apply size-8;
+    }
+
+    .site-footer-link:focus-visible,
+    .site-footer-social a:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 4px;
+        border-radius: 2px;
+    }
+
+    /* Whatever comes first starts at the top */
+    .site-footer-inner > :first-child {
+        @apply mt-0;
+    }
+
+    /* Copyright bar */
+    .site-footer-bottom {
+        @apply px-6 py-5 text-center text-base md:px-12;
+    }
+
+    .site-footer-bottom p {
+        @apply mx-auto max-w-6xl;
+    }
+
+    .site-footer-left .site-footer-bottom {
+        @apply text-left;
+    }
+
+}
+
+    </style>
+</head>
+
+<body>
+
+<!-- Hero -->
+<header class="hero bg-sky-950">
+    <div class="hero-content">
+        <h1 class="text-sky-300 tracking-[-0.050em]">Store</h1>
+        <h2 class="text-slate-300 tracking-[-0.025em]">A selection of hand-picked quality books from Amazon to enhance your web design, web development, digital business and programming skills.</h2>
+    </div>
+</header>
+
+
+
+    <main>
+
+<!-- Four-column section -->
+<section class="four-col four-col-cards-centre  bg-slate-900">
+
+    <div class="four-col-grid">
+
+        <article class="four-col-card">
+            <div class="four-col-image"><img src="assets/img/book-1.png" alt="placeholder image" loading="lazy" decoding="async" width="300" height="372"></div>
+            <div class="four-col-card-body">
+                <h3 class="text-white italic">The Principles of Beautiful Web Design</h3>
+                <p class="text-white">Jason Beaird &amp; Alex Walker</p>
+                <div class="four-col-buttons">
+                    <a href="https://www.amazon.co.uk/dp/1925836363/" class="four-col-button rounded-lg bg-amber-200 text-sky-900 hover:bg-amber-100">
+                        Learn more
+                        <svg class="four-col-button-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </article>
+
+        <article class="four-col-card">
+            <div class="four-col-image"><img src="assets/img/book-2.png" alt="Responsive Web Design with HTML5 and CSS3" loading="lazy" decoding="async" width="300" height="372"></div>
+            <div class="four-col-card-body">
+                <h3 class="text-white italic">Responsive Web Design</h3>
+                <p class="text-white">Ben Frain</p>
+                <div class="four-col-buttons">
+                    <a href="https://www.amazon.co.uk/dp/1849693188/" class="four-col-button rounded-lg bg-amber-200 text-sky-900 hover:bg-amber-100">
+                        Learn more
+                        <svg class="four-col-button-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </article>
+
+        <article class="four-col-card">
+            <div class="four-col-image"><img src="assets/img/book-3.png" alt="The Complete Website Planning Guide" loading="lazy" decoding="async"></div>
+            <div class="four-col-card-body">
+                <h3 class="text-white italic">The Complete Website Planning Guide</h3>
+                <p class="text-white">Darryl King</p>
+                <div class="four-col-buttons">
+                    <a href="https://www.amazon.co.uk/dp/0648053709/" class="four-col-button rounded-lg bg-amber-200 text-sky-900 hover:bg-amber-100">
+                        Learn more
+                        <svg class="four-col-button-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </article>
+
+        <article class="four-col-card">
+            <div class="four-col-image"><img src="assets/img/book-4.png" alt="Making Your Website Work" loading="lazy" decoding="async"></div>
+            <div class="four-col-card-body">
+                <h3 class="text-white italic">Making Your <br>Website Work</h3>
+                <p class="text-white">Gill Andrews</p>
+                <div class="four-col-buttons">
+                    <a href="https://www.amazon.co.uk/dp/1706664680/" class="four-col-button rounded-lg bg-amber-200 text-sky-900 hover:bg-amber-100">
+                        Learn more
+                        <svg class="four-col-button-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+
+    </main>
+
+<!-- Footer: replaces the empty <footer> in the starter page -->
+<footer class="site-footer">
+    <div class="site-footer-main bg-sky-950">
+        <div class="site-footer-inner">
+            <p class="site-footer-name text-white font-bold">Mary Smith</p>
+            <p class="site-footer-tagline text-slate-300 italic">Frontend Developer</p>
+            <nav class="site-footer-nav" aria-label="Footer">
+                <ul class="site-footer-links">
+                    <li><a href="../index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Home</a></li>
+                    <li><a href="../portfolio/index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Portfolio</a></li>
+                    <li><a href="index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Store</a></li>
+                    <li><a href="../contact/index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Contact</a></li>
+
+                    <li><a href="../privacy.html" class="site-footer-link text-sky-300 hover:text-sky-100">Legal &amp; Privacy</a></li>
+                </ul>
+            </nav>
+            <ul class="site-footer-social" aria-label="Social media">
+                <li><a href="https://www.linkedin.com/" aria-label="LinkedIn" class="text-sky-300 hover:text-sky-100"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+                <li><a href="https://github.com/" aria-label="GitHub" class="text-sky-300 hover:text-sky-100"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="site-footer-bottom bg-slate-900">
+        <p class="text-slate-200">Copyright © 2026 Mary Smith. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>
